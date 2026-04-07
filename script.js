@@ -276,43 +276,39 @@ const productos = [
 
 const catalogo = document.getElementById("catalogo");
 
-// =======================
-// 3. CREAR PRODUCTOS
-// =======================
 productos.forEach(producto => {
 
-    // 🔹 tarjeta
+    // tarjeta
     const card = document.createElement("div");
     card.classList.add("card");
 
-    // 🔹 nombre
+    // nombre
     const nombre = document.createElement("h3");
     nombre.textContent = producto.nombre;
 
-    // 🔹 imagen
+    // imagen
     const img = document.createElement("img");
     img.src = producto.imagen;
 
-    // 🔹 descripción
+    // descripción
     const descripcion = document.createElement("p");
     descripcion.textContent = producto.descripcion;
 
-    // 🔹 precio
+    // precio
     const precio = document.createElement("p");
     precio.textContent = "$" + producto.precio;
 
-    // 🔹 botón carrito
+    // botón carrito
     const boton = document.createElement("button");
     boton.textContent = "Agregar al carrito";
+    boton.classList.add("btn-carrito");
 
     boton.addEventListener("click", () => {
-        boton.textContent = "Agregado ✅";
+        boton.textContent = "Agregado ";
         boton.disabled = true;
     });
 
-    // =======================
-    // 🔹 RESEÑAS
-    // =======================
+   
     const contenedorReseñas = document.createElement("div");
     contenedorReseñas.classList.add("reseñas");
     contenedorReseñas.style.display = "none";
@@ -329,9 +325,10 @@ productos.forEach(producto => {
         });
     }
 
-    // 🔹 botón mostrar/ocultar reseñas
+    // botón mostrar/ocultar reseñas
     const btnReseñas = document.createElement("button");
     btnReseñas.textContent = "Ver reseñas";
+    btnReseñas.classList.add("btn-reseñas");
 
     btnReseñas.addEventListener("click", () => {
         contenedorReseñas.style.display =
@@ -340,9 +337,7 @@ productos.forEach(producto => {
                 : "none";
     });
 
-    // =======================
-    // 🔹 ARMAR CARD
-    // =======================
+    
     card.appendChild(nombre);
     card.appendChild(img);
     card.appendChild(descripcion);
@@ -351,6 +346,5 @@ productos.forEach(producto => {
     card.appendChild(btnReseñas);
     card.appendChild(contenedorReseñas);
 
-    // 🔹 agregar al catálogo
     catalogo.appendChild(card);
 });
